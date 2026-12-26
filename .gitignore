@@ -29,3 +29,5 @@ figures/
 # Private files
 *.pem
 *.key
+
+/outputs/
