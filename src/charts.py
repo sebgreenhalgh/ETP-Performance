@@ -1,4 +1,4 @@
-﻿"""Figures shared by the notebook, note and meeting slides."""
+"""Figures shared by the notebook, note and meeting slides."""
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -24,7 +24,11 @@ def paths(data, mode):
             ax.plot(dates, data[ref], color=RUST, lw=1.7, label=name)
             ax.plot(dates, data[fund], color=TEAL, lw=1.7, label=fund.upper())
             ax.set_yscale("log")
-            ax.legend(frameon=False, ncol=2, fontsize=9)
+            ax.set_ylim(top=7 if fund == "ung" else 4)
+            ticks = [.003, .01, .1, 1, 3] if fund == "ung" else [.75, 1, 1.5, 2, 3]
+            ax.set_yticks(ticks, [str(tick) for tick in ticks])
+            ax.minorticks_off()
+            ax.legend(frameon=False, ncol=2, fontsize=9, loc="upper left")
             ax.set_ylabel("Growth of $1  (log scale)")
         else:
             ax.set_title(f"{fund.upper()} minus {name}", color=INK, loc="left")

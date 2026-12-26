@@ -1,13 +1,13 @@
-﻿"""Daily source files -> dated monthly endpoints and predictive pairs."""
+"""Daily source files -> dated monthly endpoints and predictive pairs."""
 import json
 import os
 import re
+import subprocess
 from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
-import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/raw"
@@ -28,7 +28,7 @@ def download():
         if not path.exists():
             temp = path.with_suffix(".part")
             subprocess.run(["curl.exe" if os.name == "nt" else "curl",
-                            "-fLsS", "--retry", "2", "--max-time", "90", "-A", "Mozilla/5.0",
+                            "-fLsS", "--retry", "2", "--max-time", "90",
                             url, "-o", str(temp)], check=True)
             temp.replace(path)
 
@@ -119,5 +119,3 @@ def load():
 if __name__ == "__main__":
     prices, curve, audit = load()
     print(audit, curve.tail(2), sep="\n")
-
-

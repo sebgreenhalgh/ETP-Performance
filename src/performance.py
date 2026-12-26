@@ -1,4 +1,4 @@
-﻿"""All monthly returns are percentages. Differences are percentage points."""
+"""All monthly returns are percentages. Differences are percentage points."""
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
