@@ -1,45 +1,31 @@
 # Commodity ETP Performance Gap
 
-A student quantitative-research project investigating how much of the performance gap between **UNG** (a futures-based natural-gas fund) and a **Henry Hub spot-price reference** is associated with the shape of the natural-gas futures curve. **GLD** versus a gold benchmark is the physically backed control.
+**How much does the natural gas curve tell us about UNG’s return relative to spot?** For each additional percentage point of curve slope, the fitted UNG minus spot gap was **1.31 percentage points lower** the following month. The 95% confidence interval for the coefficient was −1.58 to −1.05. The curve explained 48.9% of monthly gap variation in 2008–18. Across January 2019 to March 2024 the fixed model cut mean squared error by 28.2% versus the training mean. The curve measures a historical association. Several costs and price shocks also affect the gap.
 
-**Important:** A spot-price reference is not an investable strategy. Futures-curve slope is not, by itself, realized roll yield or proof of causality.
+[Four-page note](reports/note.pdf) · [Executed notebook](notebooks/final_analysis.ipynb) · [Eight slides](reports/deck.pdf) · [Speaker notes](reports/speaker_notes.md)
 
-## Start here
+## Reproduce from the repository root
 
-- [Project issue roadmap](https://github.com/sebgreenhalgh/ETP-Performance/issues/1) — tasks, dependencies and beginner starting points.
-- [GitHub working agreement](CONTRIBUTING.md) — issues, branches, PRs and lead-only merges.
-- [Using AI responsibly and effectively](docs/AI_GUIDE.md) — try first, author prompt, independent review prompt, understanding/testing checklist.
-- [Project proposal and frozen research decisions](docs/decision_log.md) — to be created/confirmed during research.
+Use Python 3.12 with curl on PATH. Tested on Windows with Python 3.12.13. The first run needs internet access and permission to use the providers in the [source inventory](docs/source_inventory.md). Subsequent runs reuse six files in ignored data/raw. For Windows PowerShell use the following commands.
 
-## Project structure (being built)
-
-```text
-src/          Reusable loading, performance, plotting, and analysis code
-notebooks/    One polished, top-to-bottom final_analysis.ipynb
-data/         Download/reproduction instructions; do not commit restricted raw data
-docs/         Definitions, data sources, methods, decisions and writing guidance
-reports/      Research note and presentation
-```
-
-## Working convention
-
-One focused issue → one branch → one pull request → lead (Seb) reviews → **only Seb merges**. Everyone must be able to reproduce and explain what they submit.
-
-## Reproducing the project
-
-Environment and download instructions will be completed as the data/source choices are approved in [issue #6](https://github.com/sebgreenhalgh/ETP-Performance/issues/6). Proposed Python version: **3.11+**. After the environment file is added, use:
-
-```bash
-python -m venv .venv
-# macOS/Linux: source .venv/bin/activate
-# Windows PowerShell: .venv\Scripts\Activate.ps1
+```powershell
+py -3.12 -m venv .venv
+.venv/Scripts/Activate.ps1
 python -m pip install -r requirements.txt
+python -m src.prepare_data
+python -m pytest -q tests
+python -m nbconvert --execute --to notebook --inplace --ExecutePreprocessor.timeout=180 notebooks/final_analysis.ipynb
+python -m src.reports
 ```
 
-The final notebook will run from top to bottom with documented source data and no manual spreadsheet edits. This README will be updated to provide the exact run command and input availability.
+On macOS or Linux, start with `python3.12 -m venv .venv` and `source .venv/bin/activate`, then run the same Python commands. For interactive use open the notebook in VS Code with the environment selected. Restart the kernel and run all cells. Re-execution is replication of the fixed study.
 
-## Required outputs
+The notebook writes local CSV files under outputs/. Confirm 196 price endpoints including the base month, 195 dated pairs, 132 training and 63 test months. The terminal UNG index rounds to 0.00314. Report generation shares the notebook’s calculations and plots. The editable text and page layouts live in [src/reports.py](src/reports.py). Historical updates may change results. Review reported prose against the notebook after any vendor changes.
 
-Growth of $1 comparisons; monthly/cumulative fund–reference gaps; curve-slope distribution; lagged slope vs next-month gap scatter; regression coefficient with 95% confidence interval; contango/backwardation average gaps; and a clear account of fees, collateral income, implementation and limitations. Deliverables also include a 3–5-page note, data dictionary, decision log, brief AI-usage note and presentation.
+## Research record
 
-**Data note:** The project brief flags that EIA free futures data end in April 2024; confirm actual coverage before analysis. Avoid interpolating a missing futures history.
+- [Data setup](data/README.md) · [Source inventory](docs/source_inventory.md) · [Data dictionary](docs/data_dictionary.md)
+- [Frozen protocol and decisions](docs/decision_log.md) · [AI use and replication](docs/ai_usage.md) · [Glossary](docs/glossary.md)
+- [Roadmap](https://github.com/sebgreenhalgh/ETP-Performance/issues/1) · [Contribution guide](CONTRIBUTING.md) · [Team AI guide](docs/AI_GUIDE.md)
+
+The physical comparison is GLD against a sponsor-implied bullion valuation. Henry Hub is a spot index. Both reference paths omit costs of physical ownership. The regression uses UNG as the futures exposure proxy. The fund's actual roll return cannot be inferred directly from a two-contract spread.

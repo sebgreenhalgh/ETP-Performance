@@ -1,10 +1,11 @@
-# Starter research environment (Python 3.11+).
-# Source-specific download libraries may be added after data-source approval.
-# Bounds make this a starting point; lead should lock tested versions before final delivery.
-numpy>=1.26,<3
-pandas>=2.2,<3
-matplotlib>=3.8,<4
-statsmodels>=0.14,<1
-jupyterlab>=4.2,<5
-nbconvert>=7.16,<9
-pytest>=8,<10
+numpy==2.3.5
+pandas==2.3.3
+statsmodels==0.14.6
+matplotlib==3.10.8
+openpyxl==3.1.5
+tzdata==2026.6
+ipykernel==7.4.0
+nbconvert==7.18.0
+nbformat==5.11.1
+pytest==9.2.0
+reportlab==5.2.0
