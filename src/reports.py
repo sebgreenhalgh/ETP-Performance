@@ -81,7 +81,7 @@ def note():
     paragraph(150, "An investor could buy fund shares. Replicating the spot paths would require buying, storing and transporting the commodities. The charts compare exposure and omit those costs. Different commodities also face different shocks, so gold provides a reference for scale rather than a matched experiment.")
     pdf.showPage()
 
-    page(2, "Measurement", "A monthly shortfall can outlast the price shock")
+    page(2, "Measurement", "Monthly return gaps and their cumulative effect")
     paragraph(705, "We use the last common quote date each month. Each gap equals the fund’s percentage change minus its reference’s percentage change. The two panels below use separate scales. A negative bar means the fund lagged its reference.")
     plot("monthly", 636, 505)
     line(44, 462, "Figure 2. Simple monthly return gaps, in percentage points (pp).", 10, MUTED)
@@ -136,9 +136,9 @@ def deck():
         ("Curve regimes", "UNG lagged by 3.64 points after contango",
          "It led by 2.58 points after backwardation. The later contract cost more in 158 of 195 observations.", "curve"),
         ("Training estimate", "A steeper slope predicted a lower UNG gap",
-         "The estimate was -1.31 pp per point of slope (95% interval -1.58 to -1.05). Only the first 132 months fit the line.", "fit"),
+         "The estimate was -1.31 pp per point of slope (95% interval -1.58 to -1.05). We fitted the line to the first 132 months.", "fit"),
         ("Held-out evidence", "The curve improved forecasts but missed shocks",
-         "Across 63 test months, forecast error fell from 12.54 to 10.63 pp in root mean squared error. Roll timing, collateral income, fees and spot shocks all affect the gap.", None)]
+         "Over 63 test months, root mean squared error for the curve model was 10.63 pp versus 12.54 pp for the training mean. Roll timing, collateral income, fees and spot shocks all affect the gap.", None)]
     for i, (tag, title, body, figure) in enumerate(slides, 1):
         page(i, tag, title)
         if figure:

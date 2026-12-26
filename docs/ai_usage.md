@@ -12,3 +12,7 @@ Checks performed during preparation included reading provider definitions, testi
 - [ ] Lead reviews the protocol, approves the proxy and merges through GitHub.
 
 No teammate review, rehearsal or human authorship is implied by the automated replication.
+
+## Replication record
+
+On 26 December 2026 a second checkout in a separate Python 3.12 environment downloaded all six inputs. Six pytest checks passed. The notebook completed and regenerated the same 195 pairs. A covariance divided by variance calculation gave -1.311602, the squared correlation was 0.488681 and direct test squared error comparison gave 0.281570. The October check uses 100 * (50.96/45.64 - 3.03/1.66) = -70.874 pp. Both PDFs rendered for visual review.
