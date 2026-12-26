@@ -60,8 +60,13 @@ def test_known_beta():
 
 
 def test_source_alignment():
-    from src.prepare_data import load
+    from src.prepare_data import contract_log, load
     prices, curve, _ = load()
+    log = contract_log(curve)
+    assert log.index.is_unique and log.index.is_monotonic_increasing
+    assert log.calendar_days_to_month_end.between(14, 21).all()
+    assert (log.F1_delivery == log.index.to_period("M") + 1).all()
+    assert (log.F2_delivery == log.index.to_period("M") + 2).all()
     validate(prices.drop(columns="date"))
     pairs = align(prices, curve)[-1]
     assert len(pairs) == 195

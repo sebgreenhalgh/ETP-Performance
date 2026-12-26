@@ -105,15 +105,39 @@ def load():
         "window_N": combined.count(),
         "missing_on_union": combined.isna().sum(),
     })
+    futures = combined[["f1", "f2"]].dropna()
+    validate(futures)
+    # Rank changes can move prices even on days with little change in gas demand.
+    # Keep large moves for inspection. They are not a reason to trim the sample.
+    moves = futures.pct_change(fill_method=None) * 100
+    switches = futures.index.to_series().groupby(futures.index.to_period("M")).tail(3)
+    audit["moves_ge_10pct"] = moves.abs().ge(10).sum()
+    audit["late_month_moves_ge_10pct"] = moves.loc[switches].abs().ge(10).sum()
     prices = endpoints(combined[["ung", "gas", "gld", "gold"]], 0)
     curve = endpoints(combined[["f1", "f2"]], 14).iloc[:-1]
     curve = curve.rename(columns={"date": "signal_date"})
+    validate(curve[["f1", "f2"]])
+    if (curve.signal_date.dt.day > 17).any():
+        raise ValueError("Check expiry before inferring delivery months")
     curve["slope_pp"] = 100 * (curve.f2 / curve.f1 - 1)
     curve["slope_asof_month"] = curve.index
     curve["F1_delivery"] = curve.index + 1
     curve["F2_delivery"] = curve.index + 2
     curve.index = curve.index + 1
     return prices, curve, audit
+
+
+def contract_log(curve):
+    """Return a local provenance table with separate observation and release assumptions."""
+    quotes = curve[["signal_date", "f1", "f2", "F1_delivery", "F2_delivery"]].copy()
+    quotes["source_f1"] = URLS["f1.html"]
+    quotes["source_f2"] = URLS["f2.html"]
+    quotes["close_ET"] = "14:30"
+    quotes["publication"] = "Weekly EIA archive, original release time unverified"
+    quotes["calendar_days_to_month_end"] = (
+        curve.slope_asof_month.dt.to_timestamp("M") - curve.signal_date
+    ).dt.days
+    return quotes.set_index("signal_date")
 
 
 if __name__ == "__main__":

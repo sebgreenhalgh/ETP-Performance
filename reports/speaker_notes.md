@@ -11,4 +11,6 @@ Suggested rotation for three speakers. With four, give the final two slides to t
 7. **Estimate · C.** The training line is 0.49 minus 1.31 times slope. A 5% curve gives about -6.07 pp. **How sure are we?** The three-lag HAC interval excludes zero. That addresses some dependence and variable volatility. Weather and storage can move both variables.
 8. **Test · C.** Forecasts beat the fixed mean on average. In October 2020 spot rose 82.53% and UNG 11.66%, leaving a 70.87 pp shortfall. **Why did the model miss?** A September curve cannot fully describe an October cash shock. Conclude that slope helps estimate exposure risk while realized costs need contract holdings and trades.
 
+Speaker A covers the question and implementation, B explains timing and return measurement, and C presents the estimate and forecast errors. With four people the fourth presents slides 7 and 8. Each section should connect the 1.31 point estimate to the difference between the fund and spot. The line estimates an association before costs can be separated.
+
 Sources and methodology appear in the [research note](note.pdf) and [inventory](../docs/source_inventory.md).

@@ -20,3 +20,31 @@ The first chronological score used 132 training months and 63 held-out outcomes.
 For assessment, separate training fit from the evaluation baseline. HAC standard errors allow three lags of autocorrelation and nonconstant variance. Large spot reversals can dominate squared errors. A negative slope effect is compatible with adverse convergence and shared seasonality. Identifying realized costs would require dated holdings, executed rolls, collateral cash flows and expenses.
 
 One integration branch groups the linked roadmap tasks for review. No group meetings or approvals beyond the lead’s instruction in this session are recorded.
+
+## Decision register
+
+The project lead owns the project scope and merge. Codex made the analytical selections under delegated authority. Entries below identify the accountable role, without inferring individual team votes. The earlier protocol records the sequence. The table summarizes it after the analysis.
+
+| Date | Question | Choice | Reason | Alternative rejected | Files and issues | Decision owner |
+|---|---|---|---|---|---|---|
+| 2026-12-26 | When could estimation start? | Freeze the study on the branch first | Preserve a dated specification before looking at test outcomes | Waiting for a separate protocol merge | decision_log.md #6 | Project lead |
+| 2026-12-26 | What should each fund track? | Adjusted shares versus Henry Hub and implied bullion | Keep the gas cash reference and a gold reference without a futures roll | Raw split-affected shares or continuous gold futures | source_inventory.md #8 #9 | Analysis author |
+| 2026-12-26 | Which months qualify? | December 2007 base to March 2024, last common price day | UNG launch and incomplete April futures history | Extend the curve or pad holidays | prepare_data.py #10 #11 | Analysis author |
+| 2026-12-26 | How to measure exposure? | Earlier paired F2/F1 and following simple percentage point gap | Avoid overlap with the outcome and late expiry | Same-month slope or summing simple gaps as wealth | performance.py #13 #16 | Analysis author |
+| 2026-12-26 | What is the comparison? | OLS with intercept through 2018, three-lag HAC, fixed mean and zero forecasts | Freeze a simple time split and interpretable coefficient | Random split, repeated tuning or extra covariates | performance.py #17 | Analysis author |
+| 2026-12-26 | Which observations were excluded? | No complete months lost. Drop base return and terminal unpaired curve | Preserve genuine monthly pairs including October 2020 | Trimming extreme moves | final_analysis.ipynb #18 | Analysis author |
+| 2026-12-26 | What changed after scoring? | Document dates, add contract and chart annotations, reorganize notebook, link report, update presentation and disclosure | Address issue details and show timing explicitly | Changing the estimator, cutoff, or historical score | #5 #7 #10 #12 #16 #19 #21-25 | Analysis author |
+| 2026-12-26 | How to close the roadmap? | Deliver follow-up work via a PR and waive group checks and rehearsal | Explicit instruction following the merge of #29 | Invented minutes or sign-offs | #1 #25 | Project lead |
+
+**Hypotheses.** The training slope coefficient has a two-sided zero null. The expected sign is negative. A fixed-mean error improvement above zero indicates a better historical score. We report no formal test of the forecast error difference or the pooled regime means. A flat slope implies a fitted gap equal to the intercept. It imposes no exact tracking assumption on the fund.
+
+**Meeting notes.** The interaction record above captures the actual lead instructions. No separate meeting was represented to the author. For later changes use the following blank row format.
+
+| Date | Question | Choice | Reason | Alternative rejected | Files and issues | Owner |
+|---|---|---|---|---|---|---|
+| YYYY-MM-DD | Pending question | Proposed or approved | Evidence | Alternative | Path and issue | Responsible person |
+
+
+## Method links and ownership
+
+The [field definitions](data_dictionary.md), [source inventory](source_inventory.md), [contract audit](contract_audit.md) and [implementation evidence](implementation_explanation.md) form the study specification. The dedicated review branch follows the same protocol as the merged notebook. The diagnostics added after testing flag large paired-session changes for data quality only. The confidence limits, January 2019 forecast baseline and sample remain fixed.

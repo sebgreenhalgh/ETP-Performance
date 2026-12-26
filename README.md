@@ -22,6 +22,10 @@ On macOS or Linux, start with `python3.12 -m venv .venv` and `source .venv/bin/a
 
 The notebook writes local CSV files under outputs/. Confirm 196 price endpoints including the base month, 195 dated pairs, 132 training and 63 test months. The terminal UNG index rounds to 0.00314. Report generation shares the notebook’s calculations and plots. The editable text and page layouts live in [src/reports.py](src/reports.py). Historical updates may change results. Review reported prose against the notebook after any vendor changes.
 
+## Deliverable guide
+
+The [output checklist](docs/report_outline.md) maps every required chart and table to its notebook section. The [fund implementation guide](docs/implementation_explanation.md) explains the difference between a quoted spread and realized roll profit. The [release record](docs/release.md) indexes the six deliverables, replication evidence and limits.
+
 ## Research record
 
 - [Data setup](data/README.md) · [Source inventory](docs/source_inventory.md) · [Data dictionary](docs/data_dictionary.md)
