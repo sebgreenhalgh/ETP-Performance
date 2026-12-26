@@ -28,3 +28,6 @@ Both archives stop on April 5, 2024 (1.785 and 2.010). The April week cannot sup
 ## Access and attribution
 
 Use the sources within your access rights. [Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html) govern their historical data and access may vary. SPDR’s archive restricts reproduction and redistribution without permission. [EIA reuse guidance](https://www.eia.gov/about/copyrights_reuse.php) distinguishes government content from third-party material. EIA credits NYMEX for futures and commercial suppliers for spot. No vendor data license is granted by this repository. Only analytical summaries and graphics accompany the code.
+
+
+[Settlement timing, contract transitions and large daily changes](contract_audit.md) include a switch across the March 2024 contract expiry. [Fund filings and economics](implementation_explanation.md) explain the benchmark and expense conventions.

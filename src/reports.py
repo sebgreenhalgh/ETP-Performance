@@ -69,6 +69,13 @@ def figures():
     return buffers
 
 
+def notebook_link():
+    slug = "sebgreenhalgh/ETP-Performance"
+    line(44, 94, "Open the analysis notebook and source code on GitHub", 10, TEAL, "Helvetica-Bold")
+    pdf.linkURL(f"https://github.com/{slug}/blob/main/notebooks/final_analysis.ipynb",
+                (44, 90, 314, 108), relative=0)
+
+
 def note():
     page(1, "Research note   /   Findings", "How much of the gas fund gap can we predict?")
     paragraph(700, f"The shape of the natural gas futures curve explained {model.rsquared:.1%} of the variation in the next monthly return gap during 2008–18. On 63 subsequent months, the same equation reduced mean squared error by {skill:.1%} against a forecast of the historical average. That leaves substantial uncertainty about any single month.")
@@ -114,10 +121,11 @@ def note():
     heading(401, "What happened after 2018")
     paragraph(372, f"From January 2019 through March 2024, root mean squared error was {rmse:.2f} pp versus {base:.2f} pp for the training mean and {zero:.2f} pp for zero. In October 2020 Henry Hub rose 82.53% while UNG gained 11.66%. Even a steep 17.51% September slope predicted only a 22.48 pp shortfall against the observed 70.87 pp.")
     heading(278, "Why the curve leaves a gap")
-    paragraph(251, "UNG rolls before expiry. Its actual contracts, trading costs, fees, interest on collateral and market price relative to NAV all affect the result. Spot can react sharply to immediate scarcity. GLD sells bullion to pay expenses, and its US close comes after the London valuation. The sponsor’s NAV per ounce also makes the control partly mechanical.")
-    paragraph(164, "The interval uses three-lag Newey–West errors and assumes a stable linear relationship with limited dependence. Historical revisions and seasonal outliers weaken that assumption. The curve helps estimate tracking risk. It cannot isolate realized roll costs.")
+    paragraph(251, "UNG rolls before expiry. Trading costs and fees reduce returns while interest on collateral can offset losses. Spot can jump on immediate scarcity. GLD sells bullion to pay expenses. Its US close follows the London valuation. Using sponsor NAV per ounce also links both sides of the gold comparison.")
+    paragraph(165, "Both futures histories end April 5, 2024. We use three-lag Newey-West errors and assume a stable linear relationship with limited dependence. Revisions and seasonal shocks weaken inference. The slope cannot isolate realized roll costs.")
+    notebook_link()
     line(44, 78, "Sources   EIA Henry Hub daily tables, Yahoo Finance, SPDR Gold Shares and USCF.", 9, MUTED)
-    line(44, 64, "See docs/source_inventory.md for links, timing and reuse terms. AI assistance disclosed in docs/ai_usage.md.", 9, MUTED)
+    line(44, 64, "The repository includes source links, release timing, terms and an AI-use disclosure.", 9, MUTED)
     pdf.showPage()
 
 
@@ -126,9 +134,9 @@ def deck():
         ("Question", "Can the gas curve explain UNG’s shortfall?",
          "The curve explained 49% of monthly gap variation in training. It cut squared forecast error by 28% in the later test.", None),
         ("Mechanics", "The two funds own different kinds of exposure",
-         "UNG replaces expiring gas futures. GLD holds physical gold. We compare each fund’s return with the change in its commodity price.", None),
+         "UNG rolls gas futures over four days and earns interest on collateral. GLD holds bullion and sells some to pay fees. Both funds can diverge from spot.", None),
         ("Sample", "Every forecast starts with an earlier curve",
-         "The December 2007 base gives 195 monthly gaps through March 2024. Both EIA futures series stop on April 5. We use the last paired quotes at least 14 days before month end.", None),
+         "We measure 195 monthly gaps through March 2024. Both futures histories end April 5, 2024. We use the last paired quotes at least 14 days before month end.", None),
         ("Performance", "UNG ended below one cent per initial dollar",
          "Henry Hub ended near 22 cents. GLD and its bullion reference both more than doubled.", "wealth"),
         ("Monthly gaps", "Gas tracking varied widely from month to month",
@@ -136,7 +144,7 @@ def deck():
         ("Curve regimes", "UNG lagged by 3.64 points after contango",
          "It led by 2.58 points after backwardation. The later contract cost more in 158 of 195 observations.", "curve"),
         ("Training estimate", "A steeper slope predicted a lower UNG gap",
-         "The estimate was -1.31 pp per point of slope (95% interval -1.58 to -1.05). We fitted the line to the first 132 months.", "fit"),
+         "Each point of slope predicted a 1.31 pp lower gap (95% interval -1.58 to -1.05). Only the 132 training months determine the line.", "fit"),
         ("Held-out evidence", "The curve improved forecasts but missed shocks",
          "Over 63 test months, root mean squared error for the curve model was 10.63 pp versus 12.54 pp for the training mean. Roll timing, collateral income, fees and spot shocks all affect the gap.", None)]
     for i, (tag, title, body, figure) in enumerate(slides, 1):

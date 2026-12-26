@@ -4,14 +4,9 @@ Sebastian requested completion of the GitHub project with Codex and approved the
 
 Checks performed during preparation included reading provider definitions, testing invalid calendars and synthetic returns, comparing source dates with the paired table, recomputing the fit with an independent numerical formula and rendering the reports. These automated checks share assumptions with the study. They cannot certify historical publication vintages, benchmark independence or group understanding.
 
-## Team sign-off
+## Human involvement and scope
 
-- [ ] Two people check the table in the source inventory against the underlying series. Verify the next delivery labels around contract expiry.
-- [ ] Each member independently reproduce a monthly gap and explain the confidence interval, October 2020 and the holdout baseline. Check sponsor and market data access terms with the group.
-- [ ] Rehearse the slides, assign speakers by name and revise the text in the group’s own words. Record reviewers and dates here.
-- [ ] Lead reviews the protocol, approves the proxy and merges through GitHub.
-
-No teammate review, rehearsal or human authorship is implied by the automated replication.
+The project lead requested the GitHub work, approved the sequence for freezing the specification, merged PR #29 and subsequently waived the separate team checks and rehearsal. The checks below were conducted by the assistant. No additional teammate usage history, independent member validation, oral defense or group rehearsal is claimed. The assistant also prepared the closure documentation and revised the charts, notebook and presentation. Original vendor publication times remain uncertain. An HTTP header that blocked EIA retrieval was removed during replication.
 
 ## Replication record
 

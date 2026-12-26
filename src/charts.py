@@ -44,7 +44,10 @@ def paths(data, mode):
 
 def distribution(pairs):
     fig, (hist, means) = panels(2, 3.2)
-    hist.hist(pairs.slope_pp, bins=np.arange(-14, 29, 2), color=TEAL, edgecolor="white")
+    slopes = pairs.slope_pp
+    bins = np.arange(2 * np.floor(slopes.min()/2), 2 * np.ceil(slopes.max()/2) + 3, 2)
+    hist.hist(slopes, bins=bins, color=TEAL, edgecolor="white")
+    hist.set_title(f"N = {len(slopes)}    |    Median {slopes.median():.2f}%", loc="left", color=INK, fontsize=11)
     hist.axvline(0, color=INK, lw=1)
     hist.set(xlabel="Prior curve slope (%)", ylabel="Months")
     groups = pairs.groupby("regime").next_month_gap
@@ -58,6 +61,7 @@ def distribution(pairs):
                                for k in ["Contango", "Backwardation", "Flat"]])
     means.axvline(0, color=INK, lw=.8)
     means.set_xlabel("Mean following UNG gap (pp)")
+    means.set_title("Outcome months    /    Jan 2008 to Mar 2024", loc="left", color=INK, fontsize=10)
     return fig
 
 
